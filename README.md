@@ -9,7 +9,7 @@
 An independent creator with a soft heart and a head full of daydreams.<br>
 Welcome to my tiny universe — where code meets imagination. ✧
 
-[Portfolio](https://celestial-sora.vercel.app) · [GitHub](https://github.com/celestial-sora) · [Hugging Face](https://huggingface.co/celestial-sora)
+[Portfolio](https://celestia-sora.vercel.app) · [GitHub](https://github.com/celestia-sora) · [Hugging Face](https://huggingface.co/celestial-sora)
 
 
 </div>
