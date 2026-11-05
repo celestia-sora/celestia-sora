@@ -29,7 +29,7 @@ I’m **Sora Hoshimi**. I make AI companions, explore language models, and build
 | **🌷 Vivian** | An AI companion exploring Live2D, memory, voice, and vision. **In development.** | [GitHub](https://github.com/celestial-sora/vivian) |
 | **🦋 Oonchai · Sekaira** | An AI roleplay platform for creating characters, exploring stories, and conversations that remember you. Developed under the codename **Sekaira**. | [Visit Oonchai](https://oonchai.vercel.app/) |
 | **🌙 Larp LLM** | A **Gemma 3 12B LoRA** playground using Unsloth and Gradio in a Google Colab GPU runtime. | [GitHub](https://github.com/celestial-sora/Larp-LLM) · [Colab](https://colab.research.google.com/github/celestial-sora/Larp-LLM/blob/main/Larp_LLM_Colab_Playground.ipynb) |
-| **💜 Vivian Qwen3 8B** | My **Qwen3 8B fine-tune**, shared on Hugging Face. Version **0.4** includes BF16 weights, a tokenizer, and a chat template. | [Model card](https://huggingface.co/celestial-sora/Vivian-Qwen3-8B-v0.4) |
+| **💜 Vivian Qwen3 8B** | My **Qwen3 8B fine-tune**, shared on Hugging Face. Version **0.4** includes it bad don't use it | [Model card](https://huggingface.co/celestial-sora/Vivian-Qwen3-8B-v0.4) |
 
 ### 💌 Find me here
 
