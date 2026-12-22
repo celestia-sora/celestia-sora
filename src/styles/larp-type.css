@@ -20,3 +20,7 @@
   .larp-kinetic :is(.lc1,.lc5){animation-delay:35ms!important}.larp-kinetic :is(.lc2,.lc6){animation-delay:60ms!important}.larp-kinetic .lc3{animation-delay:85ms!important}
   @keyframes type-settle{0%{transform:translateY(.085em) rotate(calc(var(--turn) - 5deg))}60%{transform:translateY(calc(var(--lift) - .035em)) rotate(calc(var(--turn) + 2deg))}100%{transform:translateY(var(--lift)) rotate(var(--turn))}}
 }
+/* The percentages are a punchline, not a metric or a claim. */
+.pane-copy>p.larp-tagline{font:700 clamp(18px,2.1vw,26px)/1.25 Georgia,serif;color:var(--ink);letter-spacing:-.024em;margin:15px 0 6px}
+.pane-copy>.larp-tagline+p{margin-top:0}
+.pane-copy>p.larp-notebook{margin-top:8px;color:var(--soft);font-size:13px}
