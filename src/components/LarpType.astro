@@ -1,0 +1,6 @@
+---
+interface Props { kinetic?: boolean }
+const {kinetic=false}=Astro.props;
+const words=['Larp','LLM'];
+---
+<span class:list={['larp-type',{'larp-kinetic':kinetic}]}><span class="larp-reader">Larp LLM</span><span class="larp-drawing" aria-hidden="true">{words.map((w,i)=><span class="larp-word">{[...w].map((c,j)=><span class={'larp-letter lc'+(j+i*4)}>{c}</span>)}</span>)}</span></span>

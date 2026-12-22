@@ -1,12 +1,15 @@
 ---
+import LarpType from './LarpType.astro';
 interface Props {name:string; art:string; index:string}
 const {name,art,index}=Astro.props;
 ---
 <div class="print" aria-hidden="true">
-  <div class="print-type"><small>{index}</small><span>{name}</span></div>
+  <div class="print-type"><small>{index}</small>{art==='larp'?<LarpType kinetic/>:<span>{name}</span>}</div>
   <svg class="print-figure" viewBox="0 0 200 134" fill="none" focusable="false" aria-hidden="true">
-    {art==='larllm'&&<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-      {Array.from({length:10},(_,i)=><path d={`M ${17+i*2} ${71+i*2.7} C ${42+i*1.45} ${73+i*2.7} ${40+i*3} ${23+i*2} ${65+i*2.8} ${28+i*1.45} S ${90+i*2.6} ${130-i} ${113+i*2.2} ${101-i*1.9} S ${132+i*3.6} ${22+i*2.6} ${163+i*2} ${31+i*2.35}`} stroke-width={i%3===0?1.9:1.15}/>)}
+    {art==='larp'&&<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 84c11 2 12-9 17-8 4 1-4 12 0 13 6 1 10-20 20-20" stroke-width="3"/>
+      <path d="M51 78c6-33 27-52 48-45 11 4 15 15 14 25-3 18-30 39-44 36-15-4-8-22 7-34 18-15 44-29 62-22 21 8 4 40-21 52-16 8-30 6-28-5 3-19 44-46 64-40 16 5 2 31-14 40-9 5-16 4-14-3 2-8 14-18 22-21" stroke-width="9"/>
+      <path d="m162 36 6-14m0 24 15-5m-18 20 12 5" stroke-width="3.4"/>
     </g>}
     {art==='kagami'&&<g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
       <rect x="58" y="22" width="124" height="81" rx="10" stroke-width="2.4"/><rect x="64.5" y="28.5" width="111" height="65" rx="6" opacity=".48"/>

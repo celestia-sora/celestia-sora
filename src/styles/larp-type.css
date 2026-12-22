@@ -1,0 +1,22 @@
+/* Original, local project lettering: only five glyph outlines are needed. */
+@font-face{font-family:"Larp Soft Launch";src:url("/fonts/larp-soft-launch.woff2") format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:U+0020,U+004C-004D,U+0061,U+0070,U+0072}
+.larp-type,.print-type .larp-type{display:inline-flex;position:relative;font:400 1em/1.08 "Larp Soft Launch",system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
+.larp-reader,.print-type .larp-reader{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.larp-drawing,.print-type .larp-drawing{display:inline-flex;align-items:baseline;gap:.24em}
+.larp-word,.print-type .larp-word{display:inline-flex;align-items:baseline}
+.larp-type span,.print-type .larp-type span{font:inherit;letter-spacing:inherit}
+.larp-letter{display:inline-block;transform:translateY(var(--lift,0)) rotate(var(--turn,0deg));transform-origin:50% 72%}
+.lc0{--turn:-7deg;--lift:.005em}.lc1{--turn:3deg;--lift:-.04em}.lc2{--turn:-6deg;--lift:.01em}.lc3{--turn:5deg;--lift:.015em}.lc4{--turn:-4deg;--lift:-.055em}.lc5{--turn:5deg;--lift:.005em}.lc6{--turn:-3deg;--lift:-.03em}
+.a-larp{--plate:#f2be77;--side:#ffe1a3;--print:#4d291e}
+.a-larp .print{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:clamp(8px,2vw,34px);background:linear-gradient(104deg,#fce1a8,#f5c98d)}
+.a-larp .print-type{gap:clamp(12px,2vw,30px)}
+.a-larp .larp-type{font-size:clamp(30px,5.3vw,84px);color:var(--print)}
+.a-larp .larp-letter{text-shadow:.025em .035em 0 #efaa90}
+.work-index .work-name>.larp-type{font-size:1.26em}
+.edition-heading h3 .larp-type{font-size:1.02em}
+@media(max-width:750px){.a-larp .print{gap:6px;grid-template-columns:minmax(0,1.84fr) minmax(0,1fr)}.a-larp .larp-type{font-size:clamp(29px,8.2vw,53px)}}
+@media(prefers-reduced-motion:no-preference){
+  .pane:not([hidden]) .larp-kinetic .larp-letter{animation:type-settle .47s cubic-bezier(.22,.92,.3,1) both}
+  .larp-kinetic :is(.lc1,.lc5){animation-delay:35ms!important}.larp-kinetic :is(.lc2,.lc6){animation-delay:60ms!important}.larp-kinetic .lc3{animation-delay:85ms!important}
+  @keyframes type-settle{0%{transform:translateY(.085em) rotate(calc(var(--turn) - 5deg))}60%{transform:translateY(calc(var(--lift) - .035em)) rotate(calc(var(--turn) + 2deg))}100%{transform:translateY(var(--lift)) rotate(var(--turn))}}
+}
