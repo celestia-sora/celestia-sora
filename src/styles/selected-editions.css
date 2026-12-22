@@ -1,0 +1,14 @@
+/* Index labels carry status independently of color and remain visible without JS. */
+.work-name{display:grid;align-content:center;gap:4px;min-width:0}
+.work-status{font:500 10px/1.28 var(--mono);color:var(--soft);letter-spacing:.025em}
+.edition-heading{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.edition-status{font:500 11px/1.35 var(--mono);color:var(--soft);border:1px solid var(--line);padding:4px 9px;border-radius:999px;white-space:nowrap}
+.a-larllm{--plate:#e7c6bb;--print:#623a36;--side:#f1dacf}
+.a-kagami{--plate:#c5dcd7;--print:#264d4b;--side:#d6e6dc}
+.a-astra{--plate:#d6cce1;--print:#4b3c5f;--side:#e8dfeb}
+.print{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:center;gap:14px;padding:clamp(18px,2.7vw,42px);background:linear-gradient(118deg,var(--side),var(--plate));color:var(--print)}
+.print-type{display:grid;gap:13px;min-width:0}
+.print-type small{font:600 10px/1.5 var(--mono);letter-spacing:.09em}
+.print-type span{font:italic clamp(28px,3.6vw,56px)/1.05 var(--serif);letter-spacing:-.065em}
+.print-figure{width:100%;height:auto;max-height:100%;overflow:visible}
+@media(max-width:750px){.work-status{font-size:9px}.print{padding:20px;gap:7px}.print-type{gap:8px}.print-type small{font-size:8px}.print-type span{font-size:clamp(25px,7.4vw,41px)}.edition-heading{gap:6px 10px}.edition-status{font-size:10px;padding:3px 7px}}

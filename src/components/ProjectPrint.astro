@@ -1,0 +1,25 @@
+---
+interface Props {name:string; art:string; index:string}
+const {name,art,index}=Astro.props;
+---
+<div class="print" aria-hidden="true">
+  <div class="print-type"><small>{index}</small><span>{name}</span></div>
+  <svg class="print-figure" viewBox="0 0 200 134" fill="none" focusable="false" aria-hidden="true">
+    {art==='larllm'&&<g stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      {Array.from({length:10},(_,i)=><path d={`M ${17+i*2} ${71+i*2.7} C ${42+i*1.45} ${73+i*2.7} ${40+i*3} ${23+i*2} ${65+i*2.8} ${28+i*1.45} S ${90+i*2.6} ${130-i} ${113+i*2.2} ${101-i*1.9} S ${132+i*3.6} ${22+i*2.6} ${163+i*2} ${31+i*2.35}`} stroke-width={i%3===0?1.9:1.15}/>)}
+    </g>}
+    {art==='kagami'&&<g stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="58" y="22" width="124" height="81" rx="10" stroke-width="2.4"/><rect x="64.5" y="28.5" width="111" height="65" rx="6" opacity=".48"/>
+      <path d="M103 104v11m-17 3h45" stroke-width="3"/><path d="m113 73 30-31m-19 34 21-21" opacity=".57" stroke-width="1.8"/>
+      <rect x="20" y="40" width="53" height="78" rx="9" fill="var(--plate)" stroke-width="2.6"/><rect x="25" y="45" width="43" height="67" rx="5" opacity=".55"/>
+      <path d="m34 88 22-27m-15 30 15-17" opacity=".66" stroke-width="1.7"/><path d="M42 48h9" stroke-width="2"/>
+    </g>}
+    {art==='astra'&&<g stroke="currentColor" stroke-linecap="round">
+      <circle cx="97" cy="69" r="46" stroke-width="1.2" opacity=".4" stroke-dasharray="1.5 4.2"/>
+      <path d="M56 85a44 44 0 0 1 68-51m-3 72a44 44 0 0 1-47 0" stroke-width="1.4"/>
+      <ellipse cx="99" cy="73" rx="81" ry="20" transform="rotate(-24 99 73)" stroke-width="1.55"/>
+      <path d="M97 39c4 19 8 24 22 28-14 3-18 9-22 27-3-18-8-24-22-27 14-4 19-9 22-28Z" fill="var(--plate)" stroke-width="2"/>
+      <circle cx="162" cy="38" r="4.5" fill="currentColor" stroke="none"/><circle cx="45" cy="97" r="2.1" fill="currentColor" stroke="none"/>
+    </g>}
+  </svg>
+</div>
