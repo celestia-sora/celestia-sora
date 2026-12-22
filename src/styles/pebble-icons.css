@@ -1,0 +1,18 @@
+/* The label, not the decorative shape, supplies each control's name. */
+.pebble{width:1.2em;height:1.2em;display:inline-block;vertical-align:-.2em;flex:0 0 auto;pointer-events:none}
+.head .connect,.buttons .underline,.pill,footer a{display:inline-flex;align-items:center;column-gap:.45em}
+.jump .pebble{width:18px;height:18px}
+.mood .pebble{width:20px;height:20px}
+.work-index b{line-height:0}
+.work-index b .pebble{width:16px;height:16px}
+dialog #close-demo{display:inline-grid;place-items:center;inline-size:44px;block-size:44px;padding:0}
+#close-demo .pebble{width:18px;height:18px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  a .pebble,button .pebble{transition:transform .26s cubic-bezier(.2,1.55,.45,1)}
+  a:hover [data-icon=out],a:hover [data-icon=send]{transform:translate(1px,-1px)}
+  a:hover [data-icon=down]{transform:translateY(2px)}
+  a:hover [data-icon=up]{transform:translateY(-2px)}
+  a:hover [data-icon=next],button:hover [data-icon=play]{transform:translateX(1.5px)}
+}
+footer a{min-inline-size:44px}
+.head .connect{min-block-size:44px}
