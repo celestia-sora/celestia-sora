@@ -16,9 +16,9 @@
 .edition-heading h3 .larp-type{font-size:1.02em}
 @media(max-width:750px){.a-larp .print{gap:6px;grid-template-columns:minmax(0,1.84fr) minmax(0,1fr)}.a-larp .larp-type{font-size:clamp(29px,8.2vw,53px)}}
 @media(prefers-reduced-motion:no-preference){
-  .pane:not([hidden]) .larp-kinetic .larp-letter{animation:type-settle .47s cubic-bezier(.22,.92,.3,1) both}
+  .pane:not([hidden]) .larp-kinetic .larp-letter{animation:type-settle .46s cubic-bezier(.22,.84,.31,1) both}
   .larp-kinetic :is(.lc1,.lc5){animation-delay:35ms!important}.larp-kinetic :is(.lc2,.lc6){animation-delay:60ms!important}.larp-kinetic .lc3{animation-delay:85ms!important}
-  @keyframes type-settle{0%{transform:translateY(.085em) rotate(calc(var(--turn) - 5deg))}60%{transform:translateY(calc(var(--lift) - .035em)) rotate(calc(var(--turn) + 2deg))}100%{transform:translateY(var(--lift)) rotate(var(--turn))}}
+  @keyframes type-settle{0%{transform:translateY(.047em) rotate(calc(var(--turn) - 2deg))}60%{transform:translateY(calc(var(--lift) - .014em)) rotate(calc(var(--turn) + .8deg))}100%{transform:translateY(var(--lift)) rotate(var(--turn))}}
 }
 /* The percentages are a punchline, not a metric or a claim. */
 .pane-copy>p.larp-tagline{font:700 clamp(18px,2.1vw,26px)/1.25 Georgia,serif;color:var(--ink);letter-spacing:-.024em;margin:15px 0 6px}

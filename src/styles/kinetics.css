@@ -1,18 +1,22 @@
-/* Motion never alters the document layout or cover global theme snapshots. */
+/* Editorial motion: paint only, no permanent layering or promoted scroll regions. */
 .counter #current-num {display:inline-block}
+.poster > .art-dissolve{
+  position:absolute;inset:0;height:100%;width:100%;pointer-events:none;z-index:1;
+}
+.art-dissolve .larp-letter {animation:none!important}
 @media(prefers-reduced-motion:no-preference){
-  :is(.pill,.connect,.mood,#close-demo){transition:background-color .21s,color .21s,border-color .21s,scale .16s cubic-bezier(.28,.66,.35,1)}
-  :is(.pill,.connect,.mood,#close-demo):active{transform:none;scale:.949}
-  .jump:active > span{scale:.92}
+  :is(.pill,.connect,.mood,#close-demo){transition:background-color .27s,color .27s,border-color .27s,scale .18s cubic-bezier(.19,1,.29,1)}
+  :is(.pill,.connect,.mood,#close-demo):active{transform:none;scale:.976}
+  .jump:active > span{scale:.976}
 }
 @media(prefers-reduced-motion:no-preference) and (hover:hover){
   :is(.connect,.mood,#close-demo):hover{border-color:var(--soft)}
-  .pill:hover{background:color-mix(in srgb,var(--ink) 80%,var(--signal))}
-  :is(a,button) .pebble{transition:transform .32s cubic-bezier(.2,1.83,.38,1)}
-  a:hover :is([data-icon=out],[data-icon=send]){transform:translate(2.7px,-2.7px) rotate(-3deg)}
-  a:hover [data-icon=down]{transform:translateY(3.5px)}
-  a:hover [data-icon=up]{transform:translateY(-3px)}
-  a:hover [data-icon=next],button:hover [data-icon=play]{transform:translateX(3px) scale(1.08)}
+  .pill:hover{background:color-mix(in srgb,var(--ink) 87%,var(--signal))}
+  :is(a,button) .pebble {transition:transform .31s cubic-bezier(.19,1,.29,1)}
+  a:hover :is([data-icon=out],[data-icon=send]){transform:translate(1.6px,-1.6px)}
+  a:hover [data-icon=down]{transform:translateY(2px)}
+  a:hover [data-icon=up]{transform:translateY(-2px)}
+  a:hover [data-icon=next],button:hover [data-icon=play]{transform:translateX(1.8px)}
 }
 @media(prefers-reduced-motion:reduce){
   :is(.pill,.mood):active{transform:none}
