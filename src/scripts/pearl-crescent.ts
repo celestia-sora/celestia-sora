@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {makeCometGlow} from './comet-glow';
 
 const TAU=Math.PI*2, STEPS=88, clamps=T.MathUtils.clamp;
 // The C opens above its horizontal centre. Two intersecting contours keep both tips crisp.
@@ -97,17 +98,28 @@ export function startCrescent(host:HTMLElement,region:HTMLElement,onLoss:()=>voi
   const fill=new T.DirectionalLight(0xe3e9ff,1.18);fill.position.set(2,-1,-2);scene.add(fill);
   const glint=new T.PointLight(0xe7dcff,1.25,2.2);scene.add(glint);
 
-  const cometGeo=new T.IcosahedronGeometry(.047,2),cometMat=new T.MeshPhysicalMaterial({color:0xfff1f4,metalness:.24,roughness:.135,emissive:0xf5b5dc,emissiveIntensity:.55});
+  const cometGeo=new T.IcosahedronGeometry(.053,2),cometMat=new T.MeshPhysicalMaterial({color:0xfff1f4,metalness:.18,roughness:.115,emissive:0xf8c7e6,emissiveIntensity:.60});
   const comet=new T.Mesh(cometGeo,cometMat);scene.add(comet);
-  const trailCount=38,coords=new Float32Array(trailCount*6),shine=new Float32Array(trailCount*2),ix:number[]=[];
+  const trailCount=38,coords=new Float32Array(trailCount*6),shine=new Float32Array(trailCount*2),spread=new Float32Array(trailCount*2),ix:number[]=[];
   for(let s=0;s<trailCount-1;s++)ix.push(s*2,s*2+1,s*2+2,s*2+1,s*2+3,s*2+2);
   const ribbon=new T.BufferGeometry();
   ribbon.setAttribute('position',new T.BufferAttribute(coords,3).setUsage(T.DynamicDrawUsage));
-  ribbon.setAttribute('shine',new T.BufferAttribute(shine,1).setUsage(T.DynamicDrawUsage));ribbon.setIndex(ix);
-  const trailMat=new T.ShaderMaterial({uniforms:{tint:{value:new T.Color(0xd49bbc)}},
-    vertexShader:'attribute float shine; varying float K; void main(){K=shine; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:'uniform vec3 tint; varying float K; void main(){gl_FragColor=vec4(tint,K); #include <colorspace_fragment>\n}'.replace('; #',';\n#'),
-    transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false});
+  for(let s=0;s<trailCount;s++){spread[s*2]=-1;spread[s*2+1]=1;}
+  ribbon.setAttribute('shine',new T.BufferAttribute(shine,1).setUsage(T.DynamicDrawUsage));
+  ribbon.setAttribute('across',new T.BufferAttribute(spread,1));ribbon.setIndex(ix);
+  const trailMat=new T.ShaderMaterial({uniforms:{tint:{value:new T.Color(0xd49bbc)},spine:{value:new T.Color(0xf2c7df)},night:{value:0}},
+    vertexShader:`
+      attribute float shine,across; varying float K,D;
+      void main(){K=shine;D=across;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}
+    `,
+    fragmentShader:`
+      uniform vec3 tint,spine; uniform float night; varying float K,D;
+      void main() {
+        float w=abs(D), body=1.-smoothstep(.1,1.,w), filament=1.-smoothstep(.04,.26,w);
+        gl_FragColor=vec4(mix(tint,spine,filament*.88), pow(K,mix(.88,.61,night))*(body*.47+filament*.53));
+        #include <colorspace_fragment>
+      }
+    `,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false});
   const tail=new T.Mesh(ribbon,trailMat);tail.frustumCulled=false;scene.add(tail);
   const a=new T.Vector3(),q=new T.Vector3(),u=new T.Vector3();
   function orbital(theta:number,p:T.Vector3) {
@@ -119,6 +131,9 @@ export function startCrescent(host:HTMLElement,region:HTMLElement,onLoss:()=>voi
   let phase=.51,velocity=.135,rest=.135,gestureSpeed=0, lastDraw=0, lastTime=0, pointer:number|null=null,px=0,py=0,sx=0,sy=0,active=false,ended=0;
   let raf=0,seen=true,paused=false,dead=false;
   const thermal=matchMedia('(pointer:coarse)').matches;
+  const glow=makeCometGlow(scene,orbital,thermal);
+  let plume=.67;
+  tail.renderOrder=1;
   const night=()=>document.documentElement.dataset.mood==='night';
   let isNight=false,cachedNight:boolean|undefined;
   function draw(){
@@ -126,19 +141,30 @@ export function startCrescent(host:HTMLElement,region:HTMLElement,onLoss:()=>voi
       const d=isNight; cachedNight=d;opticalNight.value=d?1:0;scene.environmentIntensity=d?.91:1.06;
       key.intensity=d?1.75:2.05;fill.intensity=d?.88:1.18;
       rim.color.set(d?0xd5d2df:0xe8e7ee);clear.attenuationColor.set(d?0xc4cfe7:0xdadff1);
-      trailMat.uniforms.tint.value.set(d?0xffcce6:0x966887);
+      trailMat.uniforms.night.value=d?1:0;
+      trailMat.uniforms.tint.value.set(d?0xfdabde:0x9a607c);
+      trailMat.uniforms.spine.value.set(d?0xffefe8:0xe3b3cf);
+      cometMat.emissive.set(d?0xffc8e2:0xc693b3);
+      cometMat.emissiveIntensity=d?.90:.48;
+      glow.paint(d);
     }
     model.rotation.set(.085+xyA,-.18+xyB,-.175,'YXZ');
     orbital(phase,comet.position);glint.position.copy(comet.position);
-    const dir=velocity<0?-1:1,len=.61+Math.min(.70,Math.abs(velocity)*.29);
-    const intensity=.69+Math.min(.28,Math.abs(velocity)*.12);
+    orbital(phase+.012,q);u.subVectors(q,comet.position);
+    comet.rotation.set(.09,0,Math.atan2(u.y,u.x));
+    comet.scale.set(1.31+Math.min(.26,Math.abs(velocity)*.045),.80,.81);
+    glow.draw(comet.position,Math.abs(velocity));
+    const intensity=.72+Math.min(.28,Math.abs(velocity)*.12);
     for(let s=0;s<trailCount;s++){
-      const k=s/(trailCount-1),angle=phase-dir*k*len;
+      const k=s/(trailCount-1),angle=phase-k*plume;
       orbital(angle,a);orbital(angle+.001,q);u.subVectors(q,a);
-      const r=Math.hypot(u.x,u.y)||1,thick=(.022*(1-k)**1.12+.002)*(1+Math.min(.61,Math.abs(velocity)*.09));
+      const r=Math.hypot(u.x,u.y)||1;
+      const thick=(.039*(1-k)**1.28+.002)*(1+Math.min(.72,Math.abs(velocity)*.12));
       const nx=-u.y/r*thick,ny=u.x/r*thick,j=s*6;
+      const sway=Math.sin(k*6.1+phase*.78)*.041*k*k*plume;
+      a.x+=-u.y/r*sway;a.y+=u.x/r*sway;
       coords[j]=a.x+nx;coords[j+1]=a.y+ny;coords[j+2]=a.z;coords[j+3]=a.x-nx;coords[j+4]=a.y-ny;coords[j+5]=a.z;
-      shine[2*s]=shine[2*s+1]=intensity*(1-k)**1.9;
+      shine[2*s]=shine[2*s+1]=intensity*(1-k)**1.38;
     }
     ribbon.attributes.position.needsUpdate=true;ribbon.attributes.shine.needsUpdate=true;
     renderer.render(scene,eye);
@@ -147,7 +173,7 @@ export function startCrescent(host:HTMLElement,region:HTMLElement,onLoss:()=>voi
     if(dead||paused||!seen||document.hidden)return;
     const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
     const s=Math.min(devicePixelRatio,thermal?1.06:1.29,(thermal?440:760)/Math.max(w,h,1));
-    renderer.setSize(Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s)),false);
+    renderer.setSize(Math.max(1,Math.round(w*s)),Math.max(1,Math.round(h*s)),false);glow.size(s);
     const aspect=w/h, half=Math.max(1.43,1.65/aspect);
     eye.top=half;eye.bottom=-half;eye.right=half*aspect;eye.left=-eye.right;eye.updateProjectionMatrix();draw();wake();
   }
@@ -163,6 +189,9 @@ export function startCrescent(host:HTMLElement,region:HTMLElement,onLoss:()=>voi
     const want=active?gestureSpeed:rest;
     velocity+=(want-velocity)*(1-Math.exp(-dt*(active?9:2.2)));
     phase+=velocity*dt;
+    const desired=(velocity<0?-1:1)*(.68+Math.min(.69,Math.abs(velocity)*.33));
+    plume+=(desired-plume)*(1-Math.exp(-dt*(active?13:6.8)));
+    glow.sim(dt,phase,velocity);
     draw();
   }
   function wake(){if(!raf&&!dead&&!paused&&seen&&!document.hidden){lastTime=performance.now()-17;raf=requestAnimationFrame(step)}}
@@ -226,7 +255,7 @@ export function startCrescent(host:HTMLElement,region:HTMLElement,onLoss:()=>voi
     document.removeEventListener('visibilitychange',visibility);renderer.domElement.remove();
     for(const g of [outer,inside,edge,cometGeo,ribbon])g.dispose();
     for(const m of [silver,rim,clear,cometMat,trailMat])m.dispose();
-    lightbox.dispose();renderer.dispose();onLoss();
+    glow.dispose();lightbox.dispose();renderer.dispose();onLoss();
   },{once:true});
   return {paint(){isNight=night();if(!dead&&!paused&&seen)draw()},pause(value:boolean){paused=value;host.tabIndex=value?-1:0;if(value){finish();cancelAnimationFrame(raf);raf=0;}else resize();}};
 }
