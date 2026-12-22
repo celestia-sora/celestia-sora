@@ -1,16 +1,17 @@
 import {waterline,installWaterline} from './waterline';
 import {mountKinetics,changeWork,enterDemo} from './kinetics';
 import '../styles/kinetics.css';
+import '../styles/pearl-crescent.css';
 const root=document.documentElement,mood=document.querySelector<HTMLButtonElement>('#mood')!,label=document.querySelector<HTMLElement>('#mood-name')!,region=document.querySelector<HTMLElement>('#object')!,host=document.querySelector<HTMLElement>('#glass-layer')!,poster=document.querySelector<HTMLImageElement>('#glass-poster')!,rm=matchMedia('(prefers-reduced-motion:reduce)');
 const nav=navigator as Navigator & {connection?:{saveData?:boolean;effectiveType?:string};deviceMemory?:number};
-let engine:Awaited<ReturnType<typeof import('./clearquartz').startCrystal>>|undefined,starting=false,unavailable=false;
-const lightweight=()=>rm.matches||matchMedia('(max-width:740px)').matches||!!nav.connection?.saveData||/2g/.test(nav.connection?.effectiveType||'')||(nav.deviceMemory??8)<=4;
+let engine:Awaited<ReturnType<typeof import('./pearl-crescent').startCrescent>>|undefined,starting=false,unavailable=false;
+const lightweight=()=>rm.matches||!!nav.connection?.saveData||/2g/.test(nav.connection?.effectiveType||'')||(nav.deviceMemory??8)<=3;
 function sync(){const allow=!lightweight()&&!unavailable;engine?.pause(!allow);region.classList.toggle('live',!!engine&&allow)}
 async function enable(){if(starting||engine||unavailable||lightweight())return;starting=true;
-try{const mod=await import('./clearquartz');if(lightweight())return;engine=mod.startCrystal(host,region,()=>{unavailable=true;region.classList.remove('live')});sync()}catch{unavailable=true;host.replaceChildren();region.classList.remove('live')}finally{starting=false}}
+try{const mod=await import('./pearl-crescent');if(lightweight())return;engine=mod.startCrescent(host,region,()=>{unavailable=true;region.classList.remove('live')});sync()}catch{unavailable=true;host.replaceChildren();region.classList.remove('live')}finally{starting=false}}
 function idle(){if(!lightweight()){if('requestIdleCallback'in window)window.requestIdleCallback(enable,{timeout:1600});else setTimeout(enable,450)}}
 idle();region.addEventListener('pointerenter',enable);rm.addEventListener('change',()=>{sync();idle()});matchMedia('(max-width:740px)').addEventListener('change',()=>{sync();idle()});
-function paint(isNight:boolean){root.dataset.mood=isNight?'night':'day';mood.setAttribute('aria-pressed',String(isNight));label.textContent=isNight?'Nightfall':'Daylight';const src='/media/quartz-'+(isNight?'night':'day')+'.webp';if(poster.getAttribute('src')!==src)poster.src=src;document.querySelector('meta[name=theme-color]')?.setAttribute('content',isNight?'#262628':'#f4f2ed');engine?.paint()}
+function paint(isNight:boolean){root.dataset.mood=isNight?'night':'day';mood.setAttribute('aria-pressed',String(isNight));label.textContent=isNight?'Nightfall':'Daylight';const src='/media/pearl-crescent-'+(isNight?'night':'day')+'.webp';if(poster.getAttribute('src')!==src)poster.src=src;document.querySelector('meta[name=theme-color]')?.setAttribute('content',isNight?'#262628':'#f4f2ed');engine?.paint()}
 try{paint(localStorage.getItem('celestia-mood')==='night')}catch{paint(false)}mood.hidden=false;
 let switching=false;
 async function toggle(e:MouseEvent){
@@ -19,7 +20,7 @@ async function toggle(e:MouseEvent){
  try{if(rm.matches){apply();return}
  const curved=CSS.supports('clip-path','path("M0 0L1 0L1 1Z")');if(!curved&&!CSS.supports('clip-path','polygon(0 0,100% 0,100% 100%)')){apply();return}
  // When no live GPU scene exists, decode its matching optical render before taking snapshots.
- if(!engine||lightweight()){const p=new Image();p.src='/media/quartz-'+(next?'night':'day')+'.webp';await Promise.race([p.decode().catch(()=>{}),new Promise(r=>setTimeout(r,160))])}
+ if(!engine||lightweight()){const p=new Image();p.src='/media/pearl-crescent-'+(next?'night':'day')+'.webp';await Promise.race([p.decode().catch(()=>{}),new Promise(r=>setTimeout(r,160))])}
  const duration=innerWidth<620?725:800,frames=waterline(innerWidth,innerHeight,x,y,next,curved);
  root.dataset.changing='1';cleanup=installWaterline(frames,duration);
  const start=(document as Document &{startViewTransition?:(cb:()=>void)=>{ready:Promise<void>,finished:Promise<void>}}).startViewTransition;
